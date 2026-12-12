@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local data & OLAP databases (generated locally, never commit large data files)
+data/raw/
+data/processed/
+*.parquet
+*.csv
+*.duckdb
+*.duckdb.wal
+
+# dbt artifacts
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+*.log
