@@ -22,22 +22,35 @@ FinOpsFlow/
 │   └── processed/    # Unified FOCUS Parquet outputs (git-ignored)
 ├── src/
 │   ├── __init__.py
-│   └── ingestion/
+│   ├── ingestion/
+│   │   ├── __init__.py
+│   │   ├── generate_mock_billing.py
+│   │   └── load_raw_olap.py
+│   └── olap/
 │       ├── __init__.py
-│       └── generate_mock_billing.py
+│       └── db_setup.py
 ├── dbt/              # dbt models (upcoming)
-├── tests/            # Automated validation tests (upcoming)
+├── tests/            # Automated validation tests
+│   └── test_olap_ingestion.py
+├── docker-compose.yml # Optional local ClickHouse server
 └── docs/             # Architecture & benchmark docs (upcoming)
 ```
 
-## Day 1 Setup & Run
+## Setup & Daily Run Commands
 
 ```bash
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
+# Windows cmd:
+.venv\Scripts\activate
 pip install -r requirements.txt
 
-# Generate mock AWS CUR & Azure billing Parquet datasets
+# Day 1: Generate mock AWS CUR & Azure billing Parquet datasets
 python -m src.ingestion.generate_mock_billing --rows 50000
+
+# Day 2: Initialize DuckDB OLAP schemas & load raw Parquet files
+python -m src.olap.db_setup
+python -m src.ingestion.load_raw_olap
+
+# Run tests
+pytest -v
 ```
