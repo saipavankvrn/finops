@@ -22,6 +22,10 @@ FinOpsFlow/
 │   └── processed/    # Unified FOCUS Parquet outputs (git-ignored)
 ├── src/
 │   ├── __init__.py
+│   ├── focus/
+│   │   ├── __init__.py
+│   │   ├── schema.py
+│   │   └── aws_mapper.py
 │   ├── ingestion/
 │   │   ├── __init__.py
 │   │   ├── generate_mock_billing.py
@@ -31,7 +35,8 @@ FinOpsFlow/
 │       └── db_setup.py
 ├── dbt/              # dbt models (upcoming)
 ├── tests/            # Automated validation tests
-│   └── test_olap_ingestion.py
+│   ├── test_olap_ingestion.py
+│   └── test_aws_focus_mapper.py
 ├── docker-compose.yml # Optional local ClickHouse server
 └── docs/             # Architecture & benchmark docs (upcoming)
 ```
@@ -50,6 +55,9 @@ python -m src.ingestion.generate_mock_billing --rows 50000
 # Day 2: Initialize DuckDB OLAP schemas & load raw Parquet files
 python -m src.olap.db_setup
 python -m src.ingestion.load_raw_olap
+
+# Day 3: Normalize AWS CUR into FOCUS 1.0 schema
+python -m src.focus.aws_mapper
 
 # Run tests
 pytest -v
