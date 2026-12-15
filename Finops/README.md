@@ -25,7 +25,9 @@ FinOpsFlow/
 │   ├── focus/
 │   │   ├── __init__.py
 │   │   ├── schema.py
-│   │   └── aws_mapper.py
+│   │   ├── aws_mapper.py
+│   │   ├── azure_mapper.py
+│   │   └── audit_focus.py
 │   ├── ingestion/
 │   │   ├── __init__.py
 │   │   ├── generate_mock_billing.py
@@ -36,7 +38,8 @@ FinOpsFlow/
 ├── dbt/              # dbt models (upcoming)
 ├── tests/            # Automated validation tests
 │   ├── test_olap_ingestion.py
-│   └── test_aws_focus_mapper.py
+│   ├── test_aws_focus_mapper.py
+│   └── test_cross_cloud_focus.py
 ├── docker-compose.yml # Optional local ClickHouse server
 └── docs/             # Architecture & benchmark docs (upcoming)
 ```
@@ -58,6 +61,10 @@ python -m src.ingestion.load_raw_olap
 
 # Day 3: Normalize AWS CUR into FOCUS 1.0 schema
 python -m src.focus.aws_mapper
+
+# Day 4: Normalize Azure billing & run cross-cloud FOCUS 1.0 audit
+python -m src.focus.azure_mapper
+python -m src.focus.audit_focus
 
 # Run tests
 pytest -v

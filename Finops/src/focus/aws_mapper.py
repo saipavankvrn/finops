@@ -10,7 +10,12 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from src.focus.schema import FOCUS_ARROW_SCHEMA, enforce_focus_schema, validate_focus_table
+from src.focus.schema import (
+    FOCUS_ARROW_SCHEMA,
+    compute_billing_period,
+    enforce_focus_schema,
+    validate_focus_table,
+)
 
 
 AWS_SERVICE_CATEGORY_MAP = {
@@ -41,13 +46,7 @@ def normalize_aws_cur(aws_df: pd.DataFrame) -> pa.Table:
 
     charge_start = pd.to_datetime(aws_df["lineItem/UsageStartDate"], utc=True)
     charge_end = pd.to_datetime(aws_df["lineItem/UsageEndDate"], utc=True)
-
-    charge_naive = charge_start.dt.tz_convert(None)
-    billing_start_naive = charge_naive.dt.normalize() - pd.to_timedelta(charge_naive.dt.day - 1, unit="D")
-    billing_start = billing_start_naive.dt.tz_localize("UTC")
-    next_month_probe = billing_start_naive + pd.Timedelta(days=32)
-    next_month_start = next_month_probe.dt.normalize() - pd.to_timedelta(next_month_probe.dt.day - 1, unit="D")
-    billing_end = (next_month_start - pd.Timedelta(seconds=1)).dt.tz_localize("UTC")
+    billing_start, billing_end = compute_billing_period(charge_start)
 
     billed_cost = aws_df["lineItem/UnblendedCost"].astype("float64")
     effective_cost = (

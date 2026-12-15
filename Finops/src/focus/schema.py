@@ -6,6 +6,7 @@ Azure, and other cloud billing records normalize into one identical structure.
 
 from __future__ import annotations
 
+import pandas as pd
 import pyarrow as pa
 
 
@@ -51,6 +52,21 @@ FOCUS_ARROW_SCHEMA = pa.schema([
 ])
 
 FOCUS_COLUMNS = [field.name for field in FOCUS_ARROW_SCHEMA]
+
+
+def compute_billing_period(charge_start: pd.Series) -> tuple[pd.Series, pd.Series]:
+    """Compute UTC month-start and month-end billing period bounds from ChargePeriodStart."""
+    charge_naive = charge_start.dt.tz_convert(None)
+    billing_start_naive = charge_naive.dt.normalize() - pd.to_timedelta(
+        charge_naive.dt.day - 1, unit="D"
+    )
+    billing_start = billing_start_naive.dt.tz_localize("UTC")
+    next_month_probe = billing_start_naive + pd.Timedelta(days=32)
+    next_month_start = next_month_probe.dt.normalize() - pd.to_timedelta(
+        next_month_probe.dt.day - 1, unit="D"
+    )
+    billing_end = (next_month_start - pd.Timedelta(seconds=1)).dt.tz_localize("UTC")
+    return billing_start, billing_end
 
 
 def enforce_focus_schema(table: pa.Table) -> pa.Table:
