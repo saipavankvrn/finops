@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: focus_raw
+    schema: focus
+    description: "Unified multi-cloud FOCUS 1.0 billing data loaded into DuckDB."
+    tables:
+      - name: billing
+        description: "Normalized AWS CUR and Azure billing records conforming to FOCUS 1.0."
+        columns:
+          - name: ResourceId
+            tests:
+              - not_null
+          - name: ProviderName
+            tests:
+              - not_null
+          - name: EffectiveCost
+            tests:
+              - not_null

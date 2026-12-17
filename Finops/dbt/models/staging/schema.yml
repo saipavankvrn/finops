@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_focus_billing
+    description: "Cleaned, typed staging view over unified FOCUS 1.0 multi-cloud billing data."
+    columns:
+      - name: resource_id
+        tests:
+          - not_null
+      - name: charge_date
+        tests:
+          - not_null
+      - name: account_id
+        tests:
+          - not_null
+      - name: service_category
+        tests:
+          - not_null
+      - name: effective_cost
+        tests:
+          - not_null

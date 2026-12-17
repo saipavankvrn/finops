@@ -19,6 +19,7 @@ data/processed/
 dbt/target/
 dbt/dbt_packages/
 dbt/logs/
+logs/
 
 # Environment & IDE
 .env

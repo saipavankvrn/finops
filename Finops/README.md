@@ -38,7 +38,19 @@ FinOpsFlow/
 │       └── db_setup.py
 ├── sql/
 │   └── verify_focus.sql
-├── dbt/              # dbt models (upcoming)
+├── dbt/
+│   ├── dbt_project.yml
+│   ├── profiles.yml
+│   ├── macros/
+│   │   └── generate_schema_name.sql
+│   ├── models/
+│   │   ├── sources.yml
+│   │   └── staging/
+│   │       ├── schema.yml
+│   │       └── stg_focus_billing.sql
+│   └── tests/
+│       ├── assert_non_negative_costs.sql
+│       └── assert_valid_focus_categories.sql
 ├── tests/            # Automated validation tests
 │   ├── test_olap_ingestion.py
 │   ├── test_aws_focus_mapper.py
@@ -73,6 +85,11 @@ python -m src.focus.audit_focus
 # Day 5: Run unified multi-cloud FOCUS pipeline & load DuckDB focus.billing
 python -m src.focus.run_focus_pipeline
 
-# Run tests
+# Day 6: Validate dbt connection, build staging model, and run dbt tests
+dbt debug --project-dir dbt --profiles-dir dbt
+dbt run --project-dir dbt --profiles-dir dbt
+dbt test --project-dir dbt --profiles-dir dbt
+
+# Run Python unit tests
 pytest -v
 ```
