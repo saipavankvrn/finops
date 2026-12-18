@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: mart_daily_cloud_spend
+    description: "Unified multi-cloud billing aggregated by Day, Account, ServiceCategory, and BusinessUnit."
+    columns:
+      - name: charge_date
+        tests:
+          - not_null
+      - name: provider_name
+        tests:
+          - not_null
+      - name: account_id
+        tests:
+          - not_null
+      - name: service_category
+        tests:
+          - not_null
+      - name: total_effective_cost
+        tests:
+          - not_null
+
+  - name: mart_monthly_cloud_spend
+    description: "Executive monthly spend rollup across AWS and Azure by ServiceCategory."
+    columns:
+      - name: billing_month
+        tests:
+          - not_null
+      - name: provider_name
+        tests:
+          - not_null
+      - name: service_category
+        tests:
+          - not_null
+      - name: total_effective_cost
+        tests:
+          - not_null
