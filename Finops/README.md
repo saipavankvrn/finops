@@ -22,6 +22,9 @@ FinOpsFlow/
 │   └── processed/    # Unified FOCUS Parquet outputs (git-ignored)
 ├── src/
 │   ├── __init__.py
+│   ├── benchmarks/
+│   │   ├── __init__.py
+│   │   └── benchmark_10m.py
 │   ├── focus/
 │   │   ├── __init__.py
 │   │   ├── schema.py
@@ -60,9 +63,10 @@ FinOpsFlow/
 │   ├── test_olap_ingestion.py
 │   ├── test_aws_focus_mapper.py
 │   ├── test_cross_cloud_focus.py
-│   └── test_unified_focus_pipeline.py
+│   ├── test_unified_focus_pipeline.py
+│   └── test_benchmark_10m.py
 ├── docker-compose.yml # Optional local ClickHouse server
-└── docs/             # Architecture & benchmark docs (upcoming)
+└── docs/             # Architecture & benchmark docs
 ```
 
 ## Setup & Daily Run Commands
@@ -94,6 +98,9 @@ python -m src.focus.run_focus_pipeline
 dbt debug --project-dir dbt --profiles-dir dbt
 dbt run --project-dir dbt --profiles-dir dbt
 dbt test --project-dir dbt --profiles-dir dbt
+
+# Day 8: Run 10M-row monthly EffectiveCost OLAP performance benchmark (< 1s)
+python -m src.benchmarks.benchmark_10m --rows 10000000
 
 # Run Python unit tests
 pytest -v
