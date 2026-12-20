@@ -35,3 +35,22 @@ models:
       - name: total_effective_cost
         tests:
           - not_null
+
+  - name: mart_unit_economics
+    description: "Daily FinOps unit economics allocating Compute, Database, and total spend across DAU and Premium users."
+    columns:
+      - name: charge_date
+        tests:
+          - not_null
+      - name: total_active_users
+        tests:
+          - not_null
+      - name: cost_per_active_user
+        tests:
+          - not_null
+      - name: cost_per_premium_user
+        tests:
+          - not_null
+      - name: cost_per_1k_api_calls
+        tests:
+          - not_null

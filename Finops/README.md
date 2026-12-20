@@ -35,6 +35,7 @@ FinOpsFlow/
 │   ├── ingestion/
 │   │   ├── __init__.py
 │   │   ├── generate_mock_billing.py
+│   │   ├── generate_dau.py
 │   │   └── load_raw_olap.py
 │   └── olap/
 │       ├── __init__.py
@@ -50,21 +51,25 @@ FinOpsFlow/
 │   │   ├── sources.yml
 │   │   ├── staging/
 │   │   │   ├── schema.yml
-│   │   │   └── stg_focus_billing.sql
+│   │   │   ├── stg_focus_billing.sql
+│   │   │   └── stg_daily_active_users.sql
 │   │   └── marts/
 │   │       ├── schema.yml
 │   │       ├── mart_daily_cloud_spend.sql
-│   │       └── mart_monthly_cloud_spend.sql
+│   │       ├── mart_monthly_cloud_spend.sql
+│   │       └── mart_unit_economics.sql
 │   └── tests/
 │       ├── assert_non_negative_costs.sql
 │       ├── assert_valid_focus_categories.sql
-│       └── assert_mart_matches_staging_total.sql
+│       ├── assert_mart_matches_staging_total.sql
+│       └── assert_unit_economics_complete_join.sql
 ├── tests/            # Automated validation tests
 │   ├── test_olap_ingestion.py
 │   ├── test_aws_focus_mapper.py
 │   ├── test_cross_cloud_focus.py
 │   ├── test_unified_focus_pipeline.py
-│   └── test_benchmark_10m.py
+│   ├── test_benchmark_10m.py
+│   └── test_dau_ingestion.py
 ├── docker-compose.yml # Optional local ClickHouse server
 └── docs/             # Architecture & benchmark docs
 ```
@@ -101,6 +106,11 @@ dbt test --project-dir dbt --profiles-dir dbt
 
 # Day 8: Run 10M-row monthly EffectiveCost OLAP performance benchmark (< 1s)
 python -m src.benchmarks.benchmark_10m --rows 10000000
+
+# Day 9: Generate Daily Active Users telemetry & rebuild dbt unit economics mart
+python -m src.ingestion.generate_dau
+dbt run --project-dir dbt --profiles-dir dbt
+dbt test --project-dir dbt --profiles-dir dbt
 
 # Run Python unit tests
 pytest -v

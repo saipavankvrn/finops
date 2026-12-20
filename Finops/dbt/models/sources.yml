@@ -17,3 +17,20 @@ sources:
           - name: EffectiveCost
             tests:
               - not_null
+
+  - name: telemetry_raw
+    schema: raw
+    description: "Application user and API telemetry loaded into DuckDB."
+    tables:
+      - name: daily_active_users
+        description: "Daily Active Users (free vs premium) and API call volumes."
+        columns:
+          - name: activity_date
+            tests:
+              - not_null
+          - name: total_active_users
+            tests:
+              - not_null
+          - name: premium_users
+            tests:
+              - not_null

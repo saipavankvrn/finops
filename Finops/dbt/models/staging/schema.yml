@@ -19,3 +19,19 @@ models:
       - name: effective_cost
         tests:
           - not_null
+
+  - name: stg_daily_active_users
+    description: "Cleaned daily active user and API call telemetry view."
+    columns:
+      - name: activity_date
+        tests:
+          - not_null
+      - name: total_active_users
+        tests:
+          - not_null
+      - name: premium_users
+        tests:
+          - not_null
+      - name: premium_api_share
+        tests:
+          - not_null
