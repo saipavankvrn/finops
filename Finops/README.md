@@ -40,6 +40,9 @@ FinOpsFlow/
 │   └── olap/
 │       ├── __init__.py
 │       └── db_setup.py
+│   └── pipeline/
+│       ├── __init__.py
+│       └── run_all.py
 ├── sql/
 │   └── verify_focus.sql
 ├── dbt/
@@ -69,9 +72,12 @@ FinOpsFlow/
 │   ├── test_cross_cloud_focus.py
 │   ├── test_unified_focus_pipeline.py
 │   ├── test_benchmark_10m.py
-│   └── test_dau_ingestion.py
+│   ├── test_dau_ingestion.py
+│   └── test_end_to_end_pipeline.py
 ├── docker-compose.yml # Optional local ClickHouse server
-└── docs/             # Architecture & benchmark docs
+└── docs/
+    ├── architecture.md
+    └── benchmark_results.md
 ```
 
 ## Setup & Daily Run Commands
@@ -112,6 +118,9 @@ python -m src.ingestion.generate_dau
 dbt run --project-dir dbt --profiles-dir dbt
 dbt test --project-dir dbt --profiles-dir dbt
 
-# Run Python unit tests
+# Day 10: Run the entire FinOpsFlow pipeline in a single command
+python -m src.pipeline.run_all
+
+# Run Python unit & integration tests
 pytest -v
 ```
