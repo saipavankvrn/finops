@@ -22,6 +22,9 @@ FinOpsFlow/
 │   └── processed/    # Unified FOCUS Parquet outputs (git-ignored)
 ├── src/
 │   ├── __init__.py
+│   ├── analytics/
+│   │   ├── __init__.py
+│   │   └── anomaly_detector.py
 │   ├── benchmarks/
 │   │   ├── __init__.py
 │   │   └── benchmark_10m.py
@@ -120,6 +123,9 @@ dbt test --project-dir dbt --profiles-dir dbt
 
 # Day 10: Run the entire FinOpsFlow pipeline in a single command
 python -m src.pipeline.run_all
+
+# Day 11: Detect cloud spend anomalies with Isolation Forest
+python -m src.analytics.anomaly_detector
 
 # Run Python unit & integration tests
 pytest -v
