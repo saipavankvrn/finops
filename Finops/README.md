@@ -25,6 +25,10 @@ FinOpsFlow/
 │   ├── analytics/
 │   │   ├── __init__.py
 │   │   └── anomaly_detector.py
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── queries.py
+│   │   └── app.py
 │   ├── benchmarks/
 │   │   ├── __init__.py
 │   │   └── benchmark_10m.py
@@ -76,7 +80,9 @@ FinOpsFlow/
 │   ├── test_unified_focus_pipeline.py
 │   ├── test_benchmark_10m.py
 │   ├── test_dau_ingestion.py
-│   └── test_end_to_end_pipeline.py
+│   ├── test_end_to_end_pipeline.py
+│   ├── test_anomaly_detector.py
+│   └── test_api.py
 ├── docker-compose.yml # Optional local ClickHouse server
 └── docs/
     ├── architecture.md
@@ -126,6 +132,9 @@ python -m src.pipeline.run_all
 
 # Day 11: Detect cloud spend anomalies with Isolation Forest
 python -m src.analytics.anomaly_detector
+
+# Day 12: Start the FastAPI backend serving DuckDB FinOps marts
+uvicorn src.api.app:app --reload --port 8000
 
 # Run Python unit & integration tests
 pytest -v
