@@ -84,6 +84,13 @@ FinOpsFlow/
 │   ├── test_anomaly_detector.py
 │   └── test_api.py
 ├── docker-compose.yml # Optional local ClickHouse server
+├── frontend/         # React + Vite FinOps Dashboard
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── App.jsx
+│       ├── api/client.js
+│       └── components/
 └── docs/
     ├── architecture.md
     └── benchmark_results.md
@@ -135,6 +142,11 @@ python -m src.analytics.anomaly_detector
 
 # Day 12: Start the FastAPI backend serving DuckDB FinOps marts
 uvicorn src.api.app:app --reload --port 8000
+
+# Day 13: Install & run the React + Vite dashboard (in a second terminal)
+cd frontend
+npm.cmd install
+npm.cmd run dev
 
 # Run Python unit & integration tests
 pytest -v

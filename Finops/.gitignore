@@ -26,3 +26,7 @@ logs/
 .vscode/
 .idea/
 *.log
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
