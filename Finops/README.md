@@ -91,6 +91,12 @@ FinOpsFlow/
 │       ├── App.jsx
 │       ├── api/client.js
 │       └── components/
+│           ├── KpiGrid.jsx
+│           ├── PlotlyChart.jsx
+│           ├── SankeyDiagram.jsx
+│           ├── SpendCharts.jsx
+│           ├── UnitEconomicsChart.jsx
+│           └── AnomalyLedger.jsx
 └── docs/
     ├── architecture.md
     └── benchmark_results.md

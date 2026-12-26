@@ -1,7 +1,17 @@
 import { useEffect, useState } from "react";
-import { getDailySpend, getKpis, getWaterfallBreakdown } from "./api/client.js";
+import {
+  getAnomalies,
+  getDailySpend,
+  getKpis,
+  getSankeyFlow,
+  getUnitEconomics,
+  getWaterfallBreakdown,
+} from "./api/client.js";
+import AnomalyLedger from "./components/AnomalyLedger.jsx";
 import KpiGrid from "./components/KpiGrid.jsx";
+import SankeyDiagram from "./components/SankeyDiagram.jsx";
 import SpendCharts from "./components/SpendCharts.jsx";
+import UnitEconomicsChart from "./components/UnitEconomicsChart.jsx";
 
 export default function App() {
   const [provider, setProvider] = useState("ALL");
@@ -9,6 +19,9 @@ export default function App() {
   const [kpis, setKpis] = useState(null);
   const [dailySpend, setDailySpend] = useState([]);
   const [waterfall, setWaterfall] = useState([]);
+  const [sankey, setSankey] = useState({ nodes: [], links: [] });
+  const [unitEconomics, setUnitEconomics] = useState([]);
+  const [anomalies, setAnomalies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -19,15 +32,28 @@ export default function App() {
       setError("");
       try {
         const filters = { provider, business_unit: businessUnit };
-        const [kpiRes, dailyRes, waterfallRes] = await Promise.all([
+        const [
+          kpiRes,
+          dailyRes,
+          waterfallRes,
+          sankeyRes,
+          unitRes,
+          anomalyRes,
+        ] = await Promise.all([
           getKpis(filters),
           getDailySpend(filters),
           getWaterfallBreakdown(),
+          getSankeyFlow(filters),
+          getUnitEconomics(),
+          getAnomalies(),
         ]);
         if (!cancelled) {
           setKpis(kpiRes);
           setDailySpend(dailyRes);
           setWaterfall(waterfallRes);
+          setSankey(sankeyRes);
+          setUnitEconomics(unitRes);
+          setAnomalies(anomalyRes);
         }
       } catch (err) {
         if (!cancelled) {
@@ -108,7 +134,12 @@ export default function App() {
       ) : (
         <>
           <KpiGrid kpis={kpis} />
+          <SankeyDiagram sankey={sankey} />
           <SpendCharts dailySpend={dailySpend} waterfall={waterfall} />
+          <section className="charts-grid">
+            <UnitEconomicsChart unitEconomics={unitEconomics} />
+            <AnomalyLedger anomalies={anomalies} />
+          </section>
         </>
       )}
     </div>
