@@ -28,8 +28,12 @@ export function getDailySpend(filters = {}) {
   return requestJson(`/api/spend/daily${buildQuery(filters)}`);
 }
 
-export function getWaterfallBreakdown() {
-  return requestJson("/api/spend/waterfall");
+export function getWaterfallBreakdown(filters = {}) {
+  return requestJson(`/api/spend/waterfall${buildQuery(filters)}`);
+}
+
+export function getServiceBreakdown(filters = {}) {
+  return requestJson(`/api/spend/services${buildQuery(filters)}`);
 }
 
 export function getSankeyFlow(filters = {}) {

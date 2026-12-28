@@ -268,22 +268,27 @@ def fetch_sankey_flow(
 
 def fetch_waterfall_breakdown(
     db_path: Path | None = None,
+    provider: str | None = None,
+    business_unit: str | None = None,
 ) -> list[dict[str, Any]]:
     """Return Waterfall chart steps from gross BilledCost down to Net EffectiveCost."""
     target_db = db_path or get_db_path()
+    where_sql, params = _build_spend_filters(provider, business_unit)
     conn = _connect_readonly(target_db)
     try:
         rows = conn.execute(
-            """
+            f"""
             SELECT
                 provider_name,
                 ROUND(SUM(total_billed_cost), 2) AS billed,
                 ROUND(SUM(total_discount_savings), 2) AS savings,
                 ROUND(SUM(total_effective_cost), 2) AS effective
             FROM marts.mart_daily_cloud_spend
+            {where_sql}
             GROUP BY 1
             ORDER BY 2 DESC
-            """
+            """,
+            params,
         ).fetchall()
 
         steps: list[dict[str, Any]] = []
@@ -296,6 +301,49 @@ def fetch_waterfall_breakdown(
 
         steps.append({"label": "Net Effective Spend", "value": round(total_effective, 2), "kind": "total"})
         return steps
+    finally:
+        conn.close()
+
+
+def fetch_service_breakdown(
+    db_path: Path | None = None,
+    provider: str | None = None,
+    business_unit: str | None = None,
+) -> list[dict[str, Any]]:
+    """Return spend and savings breakdown grouped by Provider and ServiceCategory."""
+    target_db = db_path or get_db_path()
+    where_sql, params = _build_spend_filters(provider, business_unit)
+    conn = _connect_readonly(target_db)
+    try:
+        rows = conn.execute(
+            f"""
+            SELECT
+                provider_name,
+                service_category,
+                SUM(line_item_count) AS line_items,
+                ROUND(SUM(total_billed_cost), 2) AS billed_cost,
+                ROUND(SUM(total_effective_cost), 2) AS effective_cost,
+                ROUND(SUM(total_discount_savings), 2) AS discount_savings
+            FROM marts.mart_daily_cloud_spend
+            {where_sql}
+            GROUP BY 1, 2
+            ORDER BY 5 DESC
+            """,
+            params,
+        ).fetchall()
+        grand_total = sum(float(r[4]) for r in rows) or 1.0
+        return [
+            {
+                "provider_name": r[0],
+                "service_category": r[1],
+                "line_items": int(r[2]),
+                "billed_cost": float(r[3]),
+                "effective_cost": float(r[4]),
+                "discount_savings": float(r[5]),
+                "share_pct": round((float(r[4]) / grand_total) * 100.0, 2),
+            }
+            for r in rows
+        ]
     finally:
         conn.close()
 

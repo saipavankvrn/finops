@@ -10,6 +10,7 @@ from src.api.queries import (
     fetch_daily_spend,
     fetch_kpis,
     fetch_sankey_flow,
+    fetch_service_breakdown,
     fetch_unit_economics,
     fetch_waterfall_breakdown,
     get_db_path,
@@ -83,9 +84,23 @@ def get_sankey_flow(
 
 
 @app.get("/api/spend/waterfall")
-def get_waterfall_breakdown() -> list[dict[str, object]]:
+def get_waterfall_breakdown(
+    provider: str | None = Query(default=None),
+    business_unit: str | None = Query(default=None),
+) -> list[dict[str, object]]:
     try:
-        return fetch_waterfall_breakdown()
+        return fetch_waterfall_breakdown(provider=provider, business_unit=business_unit)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+@app.get("/api/spend/services")
+def get_service_breakdown(
+    provider: str | None = Query(default=None),
+    business_unit: str | None = Query(default=None),
+) -> list[dict[str, object]]:
+    try:
+        return fetch_service_breakdown(provider=provider, business_unit=business_unit)
     except FileNotFoundError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 

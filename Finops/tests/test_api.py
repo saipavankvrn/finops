@@ -50,9 +50,16 @@ def test_finopsflow_api_endpoints(tmp_path: Path) -> None:
         assert len(sankey_data["nodes"]) > 0
         assert len(sankey_data["links"]) > 0
 
-        waterfall = client.get("/api/spend/waterfall")
+        waterfall = client.get("/api/spend/waterfall?provider=AWS")
         assert waterfall.status_code == 200
         assert waterfall.json()[-1]["kind"] == "total"
+
+        services = client.get("/api/spend/services?provider=AWS")
+        assert services.status_code == 200
+        svc_rows = services.json()
+        assert len(svc_rows) > 0
+        assert all(item["provider_name"] == "AWS" for item in svc_rows)
+        assert round(sum(item["share_pct"] for item in svc_rows), 1) == 100.0
 
         unit_econ = client.get("/api/unit-economics")
         assert unit_econ.status_code == 200

@@ -4,12 +4,14 @@ import {
   getDailySpend,
   getKpis,
   getSankeyFlow,
+  getServiceBreakdown,
   getUnitEconomics,
   getWaterfallBreakdown,
 } from "./api/client.js";
 import AnomalyLedger from "./components/AnomalyLedger.jsx";
 import KpiGrid from "./components/KpiGrid.jsx";
 import SankeyDiagram from "./components/SankeyDiagram.jsx";
+import ServiceBreakdownTable from "./components/ServiceBreakdownTable.jsx";
 import SpendCharts from "./components/SpendCharts.jsx";
 import UnitEconomicsChart from "./components/UnitEconomicsChart.jsx";
 
@@ -20,6 +22,7 @@ export default function App() {
   const [dailySpend, setDailySpend] = useState([]);
   const [waterfall, setWaterfall] = useState([]);
   const [sankey, setSankey] = useState({ nodes: [], links: [] });
+  const [services, setServices] = useState([]);
   const [unitEconomics, setUnitEconomics] = useState([]);
   const [anomalies, setAnomalies] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -37,13 +40,15 @@ export default function App() {
           dailyRes,
           waterfallRes,
           sankeyRes,
+          servicesRes,
           unitRes,
           anomalyRes,
         ] = await Promise.all([
           getKpis(filters),
           getDailySpend(filters),
-          getWaterfallBreakdown(),
+          getWaterfallBreakdown(filters),
           getSankeyFlow(filters),
+          getServiceBreakdown(filters),
           getUnitEconomics(),
           getAnomalies(),
         ]);
@@ -52,6 +57,7 @@ export default function App() {
           setDailySpend(dailyRes);
           setWaterfall(waterfallRes);
           setSankey(sankeyRes);
+          setServices(servicesRes);
           setUnitEconomics(unitRes);
           setAnomalies(anomalyRes);
         }
@@ -140,6 +146,7 @@ export default function App() {
             <UnitEconomicsChart unitEconomics={unitEconomics} />
             <AnomalyLedger anomalies={anomalies} />
           </section>
+          <ServiceBreakdownTable services={services} />
         </>
       )}
     </div>
