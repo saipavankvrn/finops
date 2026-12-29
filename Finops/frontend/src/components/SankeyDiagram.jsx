@@ -54,9 +54,9 @@ export default function SankeyDiagram({ sankey }) {
       </p>
       <PlotlyChart
         data={trace}
-        style={{ height: "440px" }}
+        style={{ height: "450px" }}
         layout={{
-          margin: { t: 16, r: 20, b: 20, l: 20 },
+          margin: { t: 16, r: 170, b: 20, l: 20 },
         }}
       />
     </section>

@@ -21,6 +21,7 @@ from typing import Iterator
 
 from dbt.cli.main import dbtRunner
 
+from src.analytics.anomaly_detector import run_anomaly_scan
 from src.focus.run_focus_pipeline import run_unified_focus_pipeline
 from src.ingestion.generate_dau import run_dau_ingestion
 from src.ingestion.generate_mock_billing import generate_aws_cur, generate_azure_billing
@@ -38,6 +39,7 @@ class PipelineSummary:
     total_effective_cost: float
     avg_cost_per_active_user: float
     avg_cost_per_premium_user: float
+    anomaly_count: int
     elapsed_seconds: float
 
 
@@ -109,6 +111,12 @@ def run_full_pipeline(
         _run_dbt_command(["run", "--project-dir", resolved_dbt, "--profiles-dir", resolved_dbt])
         _run_dbt_command(["test", "--project-dir", resolved_dbt, "--profiles-dir", resolved_dbt])
 
+    # Step 7: Run Isolation Forest anomaly detection
+    _, alerts = run_anomaly_scan(
+        db_path=db_path,
+        alerts_json_path=processed_dir / "anomaly_alerts.json",
+    )
+
     conn = get_connection(db_path=db_path)
     try:
         avg_active, avg_premium = conn.execute(
@@ -129,6 +137,7 @@ def run_full_pipeline(
         total_effective_cost=focus_result.total_effective_cost,
         avg_cost_per_active_user=float(avg_active),
         avg_cost_per_premium_user=float(avg_premium),
+        anomaly_count=len(alerts),
         elapsed_seconds=elapsed_seconds,
     )
 
@@ -156,6 +165,7 @@ def main() -> None:
     print(f"Total EffectiveCost:       ${summary.total_effective_cost:,.2f}")
     print(f"Avg Cost / Active User:    ${summary.avg_cost_per_active_user:,.4f}")
     print(f"Avg Cost / Premium User:   ${summary.avg_cost_per_premium_user:,.4f}")
+    print(f"Cost Spike Alerts Found:   {summary.anomaly_count}")
     print(f"Total Pipeline Duration:   {summary.elapsed_seconds:.2f} s")
 
 

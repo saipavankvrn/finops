@@ -225,9 +225,9 @@ def fetch_sankey_flow(
         ).fetchone()
 
         shared_per_user, active_per_user, premium_per_user = unit_metrics
-        shared_label = f"Shared Infra ($ {shared_per_user:.2f}/DAU)"
-        storage_label = f"Data & Storage ($ {max(active_per_user - shared_per_user, 0.0):.2f}/DAU)"
-        premium_label = f"Premium Unit Pool ($ {premium_per_user:.2f}/Premium)"
+        shared_label = f"Shared Infra (${shared_per_user:.2f}/DAU)"
+        storage_label = f"Storage (${max(active_per_user - shared_per_user, 0.0):.2f}/DAU)"
+        premium_label = f"Premium Pool (${premium_per_user:.2f}/user)"
 
         links: list[dict[str, Any]] = []
         root_label = "Total Cloud Spend"

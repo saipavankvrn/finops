@@ -71,11 +71,12 @@ def generate_aws_cur(
         rng.uniform(AWS_SERVICES[i][4][0], AWS_SERVICES[i][4][1]) for i in svc_idx
     ])
     unblended_cost = np.round(quantities * unit_rates, 6)
-    blended_cost = np.round(unblended_cost * rng.uniform(0.92, 1.0, size=num_rows), 6)
 
-    # Inject a realistic cost spike on day 18 for observability testing
+    # Inject a realistic EC2 deployment cost spike on day 18 before blended discount calc
     spike_mask = (day_offsets == min(18, days - 1)) & (service_codes == "AmazonEC2")
-    unblended_cost[spike_mask] = np.round(unblended_cost[spike_mask] * 2.4, 6)
+    unblended_cost[spike_mask] = np.round(unblended_cost[spike_mask] * 3.2, 6)
+
+    blended_cost = np.round(unblended_cost * rng.uniform(0.92, 1.0, size=num_rows), 6)
 
     return pd.DataFrame({
         "identity/LineItemId": [f"aws-{i:08d}" for i in range(num_rows)],

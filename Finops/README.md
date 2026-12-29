@@ -99,7 +99,8 @@ FinOpsFlow/
 │           └── AnomalyLedger.jsx
 └── docs/
     ├── architecture.md
-    └── benchmark_results.md
+    ├── benchmark_results.md
+    └── project_report.md
 ```
 
 ## Setup & Daily Run Commands
