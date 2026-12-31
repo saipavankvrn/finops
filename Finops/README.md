@@ -84,7 +84,8 @@ FinOpsFlow/
 │   ├── test_end_to_end_pipeline.py
 │   ├── test_anomaly_detector.py
 │   ├── test_model_evaluation.py
-│   └── test_api.py
+│   ├── test_api.py
+│   └── test_docs_deliverables.py
 ├── docker-compose.yml # Optional local ClickHouse server
 ├── frontend/         # React + Vite FinOps Dashboard
 │   ├── package.json
@@ -102,7 +103,9 @@ FinOpsFlow/
 └── docs/
     ├── architecture.md
     ├── benchmark_results.md
+    ├── demo_script.md
     ├── model_evaluation.md
+    ├── presentation_deck.md
     └── project_report.md
 ```
 
